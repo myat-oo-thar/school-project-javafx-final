@@ -8,13 +8,13 @@ import java.sql.SQLException;
 
 public class DBConnection {
 
-    static final String URL = "jdbc:mysql://mysql-26ea90b1-myatoothar5-1f5f.c.aivencloud.com:10007/defaultdb?sslMode=REQUIRED";
-    private static final String USER = System.getenv("DB_USER");
-    private static final String PASSWORD = System.getenv("DB_PASSWORD");
+//    static final String URL = "jdbc:mysql://mysql-26ea90b1-myatoothar5-1f5f.c.aivencloud.com:10007/defaultdb?sslMode=REQUIRED";
+//    static final String USER = "avnadmin";
+//    static final String PASSWORD = "AVNS_Z5VaWvb_pxjqBMtks36";
 
-//    static final String URL = "jdbc:mysql://localhost:3306/project_copy";
-//    static final String USER = "root";
-//    static final String PASSWORD = "694737";
+    static final String URL = "jdbc:mysql://localhost:3306/project_copy";
+    static final String USER = "root";
+    static final String PASSWORD = "694737";
 
     private static volatile HikariDataSource dataSource;
 
