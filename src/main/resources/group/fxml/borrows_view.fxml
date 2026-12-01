@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="8" styleClass="view-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="group.controller.BorrowsController">
+
+    <HBox alignment="CENTER_LEFT" spacing="8" styleClass="toolbar-bar">
+        <Button minWidth="-Infinity" onAction="#handleAddBorrow" styleClass="btn-primary" text="+ Add Borrow" />
+        <Button fx:id="returnButton" disable="true" minWidth="-Infinity" onAction="#handleReturnBook" styleClass="btn-success" text="Return Book" />
+        <Button fx:id="editButton" disable="true" minWidth="-Infinity" onAction="#handleEditBorrow" styleClass="btn-secondary" text="Edit" />
+        <Button fx:id="deleteButton" disable="true" minWidth="-Infinity" onAction="#handleDeleteBorrow" styleClass="btn-danger" text="Delete" />
+        <Region HBox.hgrow="ALWAYS" />
+        <ProgressIndicator fx:id="loadingIndicator" managed="false" prefHeight="18" prefWidth="18" visible="false" />
+        <Button minWidth="-Infinity" onAction="#handleRefresh" styleClass="btn-secondary" text="Refresh" />
+    </HBox>
+
+    <TableView fx:id="borrowsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="borrowIdCol" text="Borrow ID" />
+            <TableColumn fx:id="bookIdCol" text="Book ID" />
+            <TableColumn fx:id="bookNameCol" text="Book Name" />
+            <TableColumn fx:id="memberIdCol" text="Member ID" />
+            <TableColumn fx:id="borrowDateCol" text="Borrow Date" />
+            <TableColumn fx:id="dueDateCol" text="Due Date" />
+        </columns>
+    </TableView>
+</VBox>

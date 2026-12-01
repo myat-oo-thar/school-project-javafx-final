@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="8" styleClass="view-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="group.controller.BooksController">
+
+    <HBox alignment="CENTER_LEFT" spacing="8" styleClass="toolbar-bar">
+        <TextField fx:id="searchField" prefHeight="25.0" prefWidth="380.0" promptText="Filter title or author..." />
+        <Button minWidth="-Infinity" onAction="#handleAddBook" styleClass="btn-primary" text="+ Add Book" />
+        <Button fx:id="editButton" disable="true" minWidth="-Infinity" onAction="#handleEditBook" styleClass="btn-secondary" text="Edit" />
+        <Button fx:id="deleteButton" disable="true" minWidth="-Infinity" onAction="#handleDeleteBook" styleClass="btn-danger" text="Delete" />
+        <Region HBox.hgrow="ALWAYS" />
+        <ProgressIndicator fx:id="loadingIndicator" managed="false" prefHeight="18" prefWidth="18" visible="false" />
+        <ComboBox fx:id="categoryComboBox" onAction="#handleFilterChange" prefHeight="25.0" prefWidth="135.0" />
+        <ComboBox fx:id="statusComboBox" onAction="#handleFilterChange" prefHeight="25.0" prefWidth="135.0" />
+        <Button minWidth="-Infinity" onAction="#handleReset" styleClass="btn-secondary" text="Refresh" />
+    </HBox>
+
+    <TableView fx:id="booksTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idCol" text="Book ID" />
+            <TableColumn fx:id="titleCol" text="Book Title" />
+            <TableColumn fx:id="authorCol" text="Author Name" />
+            <TableColumn fx:id="publisherCol" text="Publisher" />
+            <TableColumn fx:id="yearCol" text="Year" />
+            <TableColumn fx:id="categoryCol" text="Category" />
+            <TableColumn fx:id="statusCol" text="Status" />
+        </columns>
+    </TableView>
+</VBox>

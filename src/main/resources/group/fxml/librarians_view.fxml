@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="8" styleClass="view-root" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="group.controller.LibrariansController">
+
+    <HBox alignment="CENTER_LEFT" spacing="8" styleClass="toolbar-bar">
+        <TextField fx:id="searchField" prefHeight="25.0" prefWidth="380.0" promptText="Filter by librarian name..." />
+        <Button minWidth="-Infinity" onAction="#handleAddLibrarian" styleClass="btn-primary" text="+ Add Librarian" />
+        <Button fx:id="editButton" disable="true" minWidth="-Infinity" onAction="#handleEditLibrarian" styleClass="btn-secondary" text="Edit" />
+        <Button fx:id="deleteButton" disable="true" minWidth="-Infinity" onAction="#handleDeleteLibrarian" styleClass="btn-danger" text="Delete" />
+        <Region HBox.hgrow="ALWAYS" />
+        <ProgressIndicator fx:id="loadingIndicator" managed="false" prefHeight="18" prefWidth="18" visible="false" />
+        <Button minWidth="-Infinity" onAction="#handleReset" styleClass="btn-secondary" text="Refresh" />
+    </HBox>
+
+    <TableView fx:id="librariansTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idCol" text="Librarian ID" />
+            <TableColumn fx:id="nameCol" text="Librarian Name" />
+            <TableColumn fx:id="emailCol" text="Email" />
+            <TableColumn fx:id="phoneCol" text="Phone" />
+            <TableColumn fx:id="roleCol" text="Role" />
+        </columns>
+    </TableView>
+</VBox>

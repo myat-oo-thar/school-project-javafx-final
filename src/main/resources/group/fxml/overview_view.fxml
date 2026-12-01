@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="group.controller.OverviewController"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            styleClass="overview-scroll">
+
+    <VBox spacing="10" styleClass="view-root">
+        <!-- Compact Refresh Bar -->
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <ProgressIndicator fx:id="loadingIndicator" prefWidth="18" prefHeight="18"
+                               visible="false" managed="false"/>
+            <Button text="Refresh" onAction="#handleRefresh" styleClass="btn-secondary"/>
+        </HBox>
+
+        <!-- Main Split: Calendar + Overdue Warning on Left, Overviews on Right -->
+        <HBox spacing="12" alignment="TOP_LEFT">
+
+            <!-- Left Column -->
+            <VBox spacing="12" prefWidth="330" minWidth="290">
+
+                <!-- Interactive Calendar Card -->
+                <VBox spacing="10" styleClass="calendar-card">
+                    <HBox alignment="CENTER_LEFT" spacing="6">
+                        <Button text="‹" onAction="#handlePrevMonth" styleClass="cal-nav-btn"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="calendarMonthLabel" text="November 2026" styleClass="cal-month-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="›" onAction="#handleNextMonth" styleClass="cal-nav-btn"/>
+                    </HBox>
+
+                    <GridPane fx:id="calendarGrid" hgap="3" vgap="3" styleClass="cal-grid">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="14.285" halignment="CENTER"/>
+                            <ColumnConstraints percentWidth="14.285" halignment="CENTER"/>
+                            <ColumnConstraints percentWidth="14.285" halignment="CENTER"/>
+                            <ColumnConstraints percentWidth="14.285" halignment="CENTER"/>
+                            <ColumnConstraints percentWidth="14.285" halignment="CENTER"/>
+                            <ColumnConstraints percentWidth="14.285" halignment="CENTER"/>
+                            <ColumnConstraints percentWidth="14.285" halignment="CENTER"/>
+                        </columnConstraints>
+                    </GridPane>
+
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Button text="Today" onAction="#handleTodayMonth" styleClass="btn-secondary"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="● Due Date" styleClass="cal-legend"/>
+                    </HBox>
+
+                    <VBox spacing="4" styleClass="cal-due-box">
+                        <Label fx:id="selectedDateLabel" text="Selected Date" styleClass="cal-due-title"/>
+                        <Label fx:id="selectedDateInfoLabel" text="No books due on this date."
+                               wrapText="true" styleClass="cal-due-info"/>
+                    </VBox>
+                </VBox>
+
+                <!-- Overdue Books Warning Card -->
+                <VBox spacing="8" styleClass="overdue-card">
+                    <HBox alignment="CENTER_LEFT" spacing="6">
+                        <Label text="Overdue Warning" styleClass="overdue-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="overdueCountBadge" text="0" styleClass="overdue-badge"/>
+                    </HBox>
+
+                    <ListView fx:id="overdueListView" prefHeight="225" styleClass="overdue-list"/>
+
+                    <HBox alignment="CENTER_RIGHT">
+                        <Button text="Manage Borrows →" onAction="#openBorrows" styleClass="btn-link"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <!-- Right Column: KPI Cards & Tab Overviews -->
+            <VBox spacing="12" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+
+                <!-- 5 KPI Overview Cards -->
+                <GridPane hgap="8" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="20" hgrow="ALWAYS"/>
+                        <ColumnConstraints percentWidth="20" hgrow="ALWAYS"/>
+                        <ColumnConstraints percentWidth="20" hgrow="ALWAYS"/>
+                        <ColumnConstraints percentWidth="20" hgrow="ALWAYS"/>
+                        <ColumnConstraints percentWidth="20" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <VBox spacing="4" styleClass="kpi-card" onMouseClicked="#openBooks"
+                          GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="BOOKS" styleClass="kpi-title"/>
+                        <Label fx:id="booksCountLabel" text="-" styleClass="kpi-value"/>
+                        <Label fx:id="booksSubLabel" text="Loading..." wrapText="true" styleClass="kpi-sub"/>
+                    </VBox>
+
+                    <VBox spacing="4" styleClass="kpi-card" onMouseClicked="#openMembers"
+                          GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="MEMBERS" styleClass="kpi-title"/>
+                        <Label fx:id="membersCountLabel" text="-" styleClass="kpi-value"/>
+                        <Label text="Registered readers" wrapText="true" styleClass="kpi-sub"/>
+                    </VBox>
+
+                    <VBox spacing="4" styleClass="kpi-card" onMouseClicked="#openBorrows"
+                          GridPane.columnIndex="2" GridPane.rowIndex="0">
+                        <Label text="BORROWS" styleClass="kpi-title"/>
+                        <Label fx:id="borrowsCountLabel" text="-" styleClass="kpi-value"/>
+                        <Label text="Checked out" wrapText="true" styleClass="kpi-sub"/>
+                    </VBox>
+
+                    <VBox spacing="4" styleClass="kpi-card" onMouseClicked="#openReturns"
+                          GridPane.columnIndex="3" GridPane.rowIndex="0">
+                        <Label text="RETURNS" styleClass="kpi-title"/>
+                        <Label fx:id="returnsCountLabel" text="-" styleClass="kpi-value"/>
+                        <Label fx:id="finesSubLabel" text="Fines: -" wrapText="true" styleClass="kpi-sub"/>
+                    </VBox>
+
+                    <VBox spacing="4" styleClass="kpi-card" onMouseClicked="#openLibrarians"
+                          GridPane.columnIndex="4" GridPane.rowIndex="0">
+                        <Label text="LIBRARIANS" styleClass="kpi-title"/>
+                        <Label fx:id="librariansCountLabel" text="-" styleClass="kpi-value"/>
+                        <Label text="Staff accounts" wrapText="true" styleClass="kpi-sub"/>
+                    </VBox>
+                </GridPane>
+
+                <!-- Small Views of Each Tab -->
+                <GridPane hgap="10" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                        <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <!-- Mini Books View -->
+                    <VBox spacing="6" styleClass="mini-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="Recent Books" styleClass="mini-card-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Open Books →" onAction="#openBooks" styleClass="btn-link"/>
+                        </HBox>
+                        <TableView fx:id="recentBooksTable" prefHeight="205" styleClass="mini-table">
+                            <columns>
+                                <TableColumn fx:id="bookTitleCol" text="Title"/>
+                                <TableColumn fx:id="bookAuthorCol" text="Author"/>
+                                <TableColumn fx:id="bookStatusCol" text="Status"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <!-- Mini Borrows View -->
+                    <VBox spacing="6" styleClass="mini-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="Active Borrows" styleClass="mini-card-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Open Borrows →" onAction="#openBorrows" styleClass="btn-link"/>
+                        </HBox>
+                        <TableView fx:id="recentBorrowsTable" prefHeight="205" styleClass="mini-table">
+                            <columns>
+                                <TableColumn fx:id="borrowIdCol" text="ID"/>
+                                <TableColumn fx:id="borrowBookIdCol" text="Book ID"/>
+                                <TableColumn fx:id="borrowMemberIdCol" text="Member ID"/>
+                                <TableColumn fx:id="borrowDueDateCol" text="Due Date"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <!-- Mini Members View -->
+                    <VBox spacing="6" styleClass="mini-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="Recent Members" styleClass="mini-card-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Open Members →" onAction="#openMembers" styleClass="btn-link"/>
+                        </HBox>
+                        <TableView fx:id="recentMembersTable" prefHeight="205" styleClass="mini-table">
+                            <columns>
+                                <TableColumn fx:id="memberNameCol" text="Name"/>
+                                <TableColumn fx:id="memberRegDateCol" text="Registered"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <!-- Mini Returns View -->
+                    <VBox spacing="6" styleClass="mini-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="Recent Returns" styleClass="mini-card-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Open Returns →" onAction="#openReturns" styleClass="btn-link"/>
+                        </HBox>
+                        <TableView fx:id="recentReturnsTable" prefHeight="205" styleClass="mini-table">
+                            <columns>
+                                <TableColumn fx:id="returnBorrowIdCol" text="Borrow ID"/>
+                                <TableColumn fx:id="returnDateCol" text="Return Date"/>
+                                <TableColumn fx:id="returnFineCol" text="Fine"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <!-- Mini Librarians View -->
+                    <VBox spacing="6" styleClass="mini-card"
+                          GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2">
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="Librarians" styleClass="mini-card-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Open Librarians →" onAction="#openLibrarians" styleClass="btn-link"/>
+                        </HBox>
+                        <TableView fx:id="recentLibrariansTable" prefHeight="185" styleClass="mini-table">
+                            <columns>
+                                <TableColumn fx:id="libNameCol" text="Name"/>
+                                <TableColumn fx:id="libRoleCol" text="Role"/>
+                                <TableColumn fx:id="libEmailCol" text="Email"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </GridPane>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>

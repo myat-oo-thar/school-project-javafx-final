@@ -1,0 +1,545 @@
+/* ===== Dark Walnut Library Theme Overlay ===== */
+.root {
+    -fx-background-color: #1E1713;
+    -fx-text-fill: #F3E7D8;
+}
+
+.label {
+    -fx-text-fill: #F3E7D8;
+}
+
+/* Login Card */
+.login-root {
+    -fx-background-color: #1E1713;
+}
+
+.login-card {
+    -fx-background-color: #29201B;
+    -fx-border-color: #4A392F;
+}
+
+.login-title {
+    -fx-text-fill: #F5EBDD;
+}
+
+.login-subtitle {
+    -fx-text-fill: #BCA996;
+}
+
+/* Sidebar */
+.sidebar {
+    -fx-background-color: #15100D;
+    -fx-border-color: #3A2C24;
+}
+
+.sidebar-brand {
+    -fx-text-fill: #F5EBDD;
+}
+
+.nav-button {
+    -fx-text-fill: #D8C7B4;
+}
+
+.nav-button:hover {
+    -fx-background-color: #2E231D;
+    -fx-text-fill: #FFFFFF;
+}
+
+.nav-button-active {
+    -fx-background-color: #C46233;
+    -fx-text-fill: #FFFFFF;
+}
+
+.sidebar-logo-area {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+.sidebar-logo-placeholder {
+    -fx-text-fill: #9A8574;
+}
+
+.logout-button {
+    -fx-background-color: #2E231D;
+    -fx-text-fill: #F3E7D8;
+}
+
+/* Top Header & Status Bar */
+.top-bar {
+    -fx-background-color: #241C17;
+    -fx-border-color: #3E2F26;
+}
+
+.menu-toggle-btn {
+    -fx-background-color: #3A2C24;
+    -fx-text-fill: #F3E7D8;
+}
+
+.menu-toggle-btn:hover {
+    -fx-background-color: #C46233;
+}
+
+.top-title {
+    -fx-text-fill: #F5EBDD;
+}
+
+.user-badge {
+    -fx-background-color: linear-gradient(to bottom, #342822, #2A201B);
+    -fx-border-color: #5C473A;
+}
+
+.user-badge-role {
+    -fx-text-fill: #BCA996;
+}
+
+.user-badge-name {
+    -fx-text-fill: #F5EBDD;
+}
+
+.status-bar {
+    -fx-background-color: #241C17;
+    -fx-border-color: #3E2F26;
+}
+
+.status-label {
+    -fx-text-fill: #CBB9A6;
+}
+
+/* Zoom Controls */
+.zoom-controls {
+    -fx-background-color: #2E241E;
+    -fx-border-color: #5C473A;
+}
+
+.zoom-btn {
+    -fx-background-color: #4E3B30;
+    -fx-text-fill: #F5EBDD;
+}
+
+.zoom-btn:hover {
+    -fx-background-color: #C46233;
+}
+
+.zoom-label {
+    -fx-text-fill: #F3E7D8;
+}
+
+.zoom-label:hover {
+    -fx-text-fill: #E08A5B;
+}
+
+.tooltip {
+    -fx-background-color: #120D0B;
+    -fx-text-fill: #F5EBDD;
+    -fx-border-color: #7A5C47;
+}
+
+/* Content Area & Toolbar */
+.view-root {
+    -fx-background-color: #1E1713;
+}
+
+.toolbar-bar {
+    -fx-background-color: #29201B;
+    -fx-border-color: #46362C;
+}
+
+/* Overview Landing Page & Left Calendar */
+.overview-scroll {
+    -fx-background-color: #1E1713;
+    -fx-background: #1E1713;
+}
+
+.calendar-card {
+    -fx-background-color: #261E19;
+    -fx-border-color: #C46233 #46362C #46362C #46362C;
+}
+
+.cal-month-label {
+    -fx-text-fill: #F5EBDD;
+}
+
+.cal-nav-btn {
+    -fx-background-color: #4E3B30;
+    -fx-text-fill: #F5EBDD;
+}
+
+.cal-nav-btn:hover {
+    -fx-background-color: #C46233;
+}
+
+.cal-weekday {
+    -fx-text-fill: #BCA996;
+}
+
+.cal-day {
+    -fx-text-fill: #F3E7D8;
+}
+
+.cal-day:hover {
+    -fx-background-color: #423228;
+}
+
+.cal-day-due {
+    -fx-background-color: #4E2722;
+    -fx-text-fill: #F59E96;
+}
+
+.cal-day-today {
+    -fx-background-color: #C46233;
+    -fx-text-fill: #FFFFFF;
+}
+
+.cal-day-selected {
+    -fx-border-color: #F5EBDD;
+}
+
+.cal-legend {
+    -fx-text-fill: #F07167;
+}
+
+.cal-due-box {
+    -fx-background-color: #2E241E;
+    -fx-border-color: #4A392F;
+}
+
+.cal-due-title {
+    -fx-text-fill: #F5EBDD;
+}
+
+.cal-due-info {
+    -fx-text-fill: #CBB9A6;
+}
+
+.kpi-card {
+    -fx-background-color: linear-gradient(to bottom, #2E241E, #251C17);
+    -fx-border-color: #C46233 #4A392F #4A392F #4A392F;
+}
+
+.kpi-card:hover {
+    -fx-background-color: linear-gradient(to bottom, #362A23, #2C221C);
+    -fx-border-color: #E08A5B #6A5243 #6A5243 #6A5243;
+}
+
+.kpi-title {
+    -fx-text-fill: #BCA996;
+}
+
+.kpi-value {
+    -fx-text-fill: #FAF0E4;
+}
+
+.kpi-sub {
+    -fx-text-fill: #CBB9A6;
+}
+
+.mini-card {
+    -fx-background-color: #261E19;
+    -fx-border-color: #46362C;
+}
+
+.mini-card-title {
+    -fx-text-fill: #F5EBDD;
+}
+
+.btn-link {
+    -fx-text-fill: #E08A5B;
+}
+
+.btn-link:hover {
+    -fx-text-fill: #F5B084;
+}
+
+/* Inputs */
+.text-field, .password-field {
+    -fx-background-color: linear-gradient(to bottom, #322721, #2B211C);
+    -fx-border-color: #5C473A;
+    -fx-text-fill: #F3E7D8;
+    -fx-prompt-text-fill: #9A8574;
+    -fx-highlight-fill: #7D4E32;
+    -fx-highlight-text-fill: #FFFFFF;
+}
+
+.text-field:hover, .password-field:hover {
+    -fx-border-color: #82644F;
+    -fx-background-color: #362A24;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #C46233;
+    -fx-background-color: #382C25;
+}
+
+/* ComboBox */
+.combo-box {
+    -fx-background-color: linear-gradient(to bottom, #372B24, #2B211C);
+    -fx-border-color: #5C473A;
+}
+
+.combo-box:hover {
+    -fx-background-color: linear-gradient(to bottom, #42332B, #342821);
+    -fx-border-color: #82644F;
+}
+
+.combo-box:focused, .combo-box:showing {
+    -fx-border-color: #C46233;
+}
+
+.combo-box > .list-cell {
+    -fx-text-fill: #F3E7D8;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: #4E3B30;
+}
+
+.combo-box:hover .arrow-button, .combo-box:showing .arrow-button {
+    -fx-background-color: #C46233;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #29201B;
+    -fx-border-color: #6B5242;
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-text-fill: #F3E7D8;
+}
+
+.combo-box-popup .list-view .list-cell:hover {
+    -fx-background-color: #423228;
+    -fx-text-fill: #FFFFFF;
+}
+
+.combo-box-popup .list-view .list-cell:selected {
+    -fx-background-color: #C46233;
+    -fx-text-fill: #FFFFFF;
+}
+
+/* DatePicker */
+.date-picker {
+    -fx-background-color: linear-gradient(to bottom, #322721, #2B211C);
+    -fx-border-color: #5C473A;
+}
+
+.date-picker > .arrow-button {
+    -fx-background-color: #4E3B30;
+}
+
+.date-picker > .arrow-button:hover {
+    -fx-background-color: #C46233;
+}
+
+.date-picker-popup {
+    -fx-background-color: #29201B;
+    -fx-border-color: #6B5242;
+}
+
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: #15100D;
+}
+
+.date-picker-popup .calendar-grid {
+    -fx-background-color: #29201B;
+}
+
+.date-picker-popup .day-cell {
+    -fx-background-color: #29201B;
+    -fx-text-fill: #F3E7D8;
+    -fx-border-color: #3A2C24;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: #4A382D;
+    -fx-text-fill: #FFFFFF;
+}
+
+.date-picker-popup .selected {
+    -fx-background-color: #C46233;
+    -fx-text-fill: #FFFFFF;
+}
+
+/* Buttons */
+.btn-primary {
+    -fx-background-color: #C46233;
+    -fx-text-fill: #FFFFFF;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #A9532B;
+}
+
+.btn-secondary {
+    -fx-background-color: #3A2E27;
+    -fx-text-fill: #F3E7D8;
+    -fx-border-color: #5C473A;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #4A3A31;
+}
+
+/* TableView */
+.table-view {
+    -fx-background-color: #261E19;
+    -fx-border-color: #46362C;
+    -fx-table-cell-border-color: #362A22;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #17110E;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #F5EBDD;
+}
+
+.table-row-cell {
+    -fx-background-color: #261E19;
+    -fx-text-fill: #F3E7D8;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #2E241E;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #593E2E;
+    -fx-text-fill: #FFFFFF;
+}
+
+.table-cell {
+    -fx-text-fill: #F3E7D8;
+}
+
+.table-cell.status-available {
+    -fx-text-fill: #6FCF78;
+}
+
+.table-cell.status-borrowed {
+    -fx-text-fill: #F07167;
+}
+
+/* ScrollBar */
+.scroll-bar:vertical, .scroll-bar:horizontal {
+    -fx-background-color: #1E1713;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #5C473A;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #C46233;
+}
+
+/* Dialogs */
+.dialog-pane {
+    -fx-background-color: #241C17;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #1B1410;
+}
+
+.dialog-pane .label {
+    -fx-text-fill: #F3E7D8;
+}
+
+.dialog-scroll {
+    -fx-background: #241C17;
+}
+
+.error-label {
+    -fx-text-fill: #F07167;
+}
+
+.fine-preview {
+    -fx-text-fill: #E08A5B;
+}
+
+/* Overdue Warning Card (Dark) */
+.overdue-card {
+    -fx-background-color: #261E19;
+    -fx-border-color: #D9534F #46362C #46362C #46362C;
+}
+
+.overdue-title {
+    -fx-text-fill: #F28B82;
+}
+
+.overdue-list {
+    -fx-background-color: #201814;
+    -fx-border-color: #46362C;
+}
+
+.overdue-list .list-cell {
+    -fx-border-color: transparent transparent #332720 transparent;
+}
+
+.overdue-list .list-cell:selected {
+    -fx-background-color: #4A2823;
+}
+
+.overdue-book {
+    -fx-text-fill: #F5EBDD;
+}
+
+.overdue-meta {
+    -fx-text-fill: #F08A80;
+}
+
+.overdue-empty {
+    -fx-text-fill: #BCA996;
+}
+
+/* Autocomplete / Autofill Popup (Dark) */
+.autocomplete-list {
+    -fx-background-color: #29201B;
+    -fx-border-color: #6B5242;
+}
+
+.autocomplete-list .list-cell {
+    -fx-text-fill: #F3E7D8;
+}
+
+.autocomplete-list .list-cell:hover {
+    -fx-background-color: #423228;
+    -fx-text-fill: #FFFFFF;
+}
+
+.autocomplete-list .list-cell:selected {
+    -fx-background-color: #C46233;
+    -fx-text-fill: #FFFFFF;
+}
+
+/* Editable Searchable ComboBox (Dark) */
+.combo-box:editable {
+    -fx-background-color: linear-gradient(to bottom, #322721, #2B211C);
+    -fx-border-color: #5C473A;
+}
+
+.combo-box:editable:hover {
+    -fx-background-color: #362A24;
+    -fx-border-color: #82644F;
+}
+
+.combo-box:editable:focused, .combo-box:editable:showing {
+    -fx-background-color: #382C25;
+    -fx-border-color: #C46233;
+}
+
+.combo-box > .text-field {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-effect: null;
+    -fx-text-fill: #F3E7D8;
+    -fx-prompt-text-fill: #9A8574;
+}
+
+.combo-box > .text-field:hover,
+.combo-box > .text-field:focused {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-effect: null;
+}
